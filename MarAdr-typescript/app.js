@@ -1,7 +1,15 @@
 "use strict";
-const person = (name, year, day, month) => {
-    var age = 2026 - year;
-    console.log('Que tal ' + name + ' de acuerdo a tu fecha de nacimiento: ' + year + '/' + month + '/' + day + ' su edad es de ' + age + ' años');
+const person = (FN) => {
+    const year = new Date(FN);
+    const today = new Date();
+    let age = today.getFullYear() - year.getFullYear();
+    const monthToday = today.getMonth();
+    const dayToday = today.getDate();
+    const monthYear = year.getMonth();
+    const dayYear = year.getDate();
+    if (monthToday < monthYear || (monthToday === monthYear && dayToday < dayYear)) {
+        age--;
+    }
+    return age;
 };
-
-person("Mario", 2003 ,17 ,10)
+console.log("Hola que tal, tu edad es: "+person("2003-10-17"));
